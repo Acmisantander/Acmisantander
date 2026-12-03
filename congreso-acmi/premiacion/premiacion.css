@@ -21,7 +21,7 @@
 .award-hero-art {position: relative; display: grid; justify-items: center; align-content: center; min-width: 0; gap: 10px;}
 .award-ornaments {
   position: relative; display: grid; place-items: center; width: min(100%,300px); height: clamp(145px,20vw,230px);
-  background: repeating-conic-gradient(from 15deg at 50% 47%,#fff4ab17 0deg 10deg,transparent 10deg 32deg);
+  background: radial-gradient(ellipse,#c0dcff18,transparent 65%);
   border-radius: 50%;
 }
 .award-trophy {position: relative; display: grid; justify-items: center; width: clamp(90px,13vw,145px); filter: drop-shadow(0 11px 12px #04152477);}
@@ -37,15 +37,6 @@
 .award-trophy-stem,.award-trophy-base {background: linear-gradient(100deg,#97591e,#f8ca6c 42%,#ffe8a4 55%,#bc7a2a 90%);}
 .award-trophy-stem {width: 20%; height: clamp(15px,3vw,34px); border-radius: 0 0 4px 4px;}
 .award-trophy-base {width: 62%; height: clamp(12px,2vw,20px); border-radius: 10px 10px 4px 4px;}
-.award-spark,.award-toast {position: absolute; line-height: 1; color: #ffdfa2; pointer-events: none;}
-.award-spark-a {top: 12%; left: 7%; font-size: 2.2rem;}
-.award-spark-b {top: 5%; right: 14%; font-size: 2.4rem; color: #a9d7fd;}
-.award-spark-c {bottom: 17%; right: 3%; font-size: 1.5rem;}
-.award-spark-d {bottom: 13%; left: 6%; font-size: 1.55rem; color: #a9d7fd;}
-.award-toast {right: 2%; bottom: 27%; z-index: 1; font-size: clamp(1.7rem,4.7vw,3.25rem); transform: rotate(10deg); filter: drop-shadow(0 5px 6px #03142088);}
-.award-celebrate {position: relative; border: 1px solid #e6b65f; border-radius: 100px; padding: 6px 17px; min-height: 44px; color: #ffe0a2; background: #102f56; font: inherit; font-weight: 800; cursor: pointer;}
-.award-celebrate:hover {background: #204b7b;}
-.award-confetti {position: absolute; left: 50%; top: 45%; z-index: 5; width: 7px; height: 13px; border-radius: 2px; pointer-events: none;}
 .award-podium-title,.award-reader-title {margin: clamp(32px,5vw,58px) 0 10px; text-align: center; font-size: clamp(1.55rem,3.4vw,2.45rem); color: #fff2cc;}
 .award-categories {display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 25px;}
 .award-categories a {border: 1px solid #a3c9f16b; color: #eaf4ff; border-radius: 30px; padding: 8px 14px; background: #183e6b; font-size: .9rem; font-weight: 700;}
@@ -97,7 +88,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .award-place {transition: none;}
-  .award-celebrate {display: none;}
 }
 
 .award-hero-actions {display: flex; flex-wrap: wrap; align-items: center; gap: 13px 19px;}
