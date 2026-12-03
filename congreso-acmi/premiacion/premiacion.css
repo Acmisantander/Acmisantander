@@ -24,6 +24,7 @@
   background: radial-gradient(ellipse,#c0dcff18,transparent 65%);
   border-radius: 50%;
 }
+.award-toast {position: absolute; right: 2%; bottom: 27%; z-index: 1; line-height: 1; font-size: clamp(1.7rem,4.7vw,3.25rem); transform: rotate(10deg); filter: drop-shadow(0 5px 6px #03142088); pointer-events: none;}
 .award-trophy {position: relative; display: grid; justify-items: center; width: clamp(90px,13vw,145px); filter: drop-shadow(0 11px 12px #04152477);}
 .award-cup {
   position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1.26; isolation: isolate;
