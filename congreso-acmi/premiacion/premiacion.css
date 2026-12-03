@@ -25,13 +25,19 @@
   border-radius: 50%;
 }
 .award-toast {position: absolute; right: 2%; bottom: 27%; z-index: 1; line-height: 1; font-size: clamp(1.7rem,4.7vw,3.25rem); transform: rotate(10deg); filter: drop-shadow(0 5px 6px #03142088); pointer-events: none;}
-.award-trophy {
-  display: block; width: auto; height: clamp(148px,20vw,252px); max-width: 72%; object-fit: contain;
-  filter: drop-shadow(0 12px 12px #04152477);
+.award-trophy {position: relative; display: grid; justify-items: center; width: clamp(90px,13vw,145px); filter: drop-shadow(0 11px 12px #04152477);}
+.award-cup {
+  position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1.26; isolation: isolate;
+  border-radius: 12px 12px 49% 49%; color: #754109; font-size: clamp(1.65rem,5vw,3.2rem);
+  background: linear-gradient(118deg,#a46720,#f9bb53 22%,#fff0a4 40%,#e6a538 64%,#b36c20 83%,#ffe4a2);
+  box-shadow: inset 0 4px 0 #ffe6aa, inset 0 -6px 0 #a867243c;
 }
-@media (max-width: 650px) {
-  .award-trophy {height: 151px;}
-}
+.award-cup::before,.award-cup::after {content: ""; position: absolute; z-index: -1; top: 13%; width: 29%; height: 48%; border: 6px solid #edb753; border-top-color: #fff0a8; border-bottom-color: #aa702a;}
+.award-cup::before {right: 87%; border-radius: 10px 0 5px 31px; transform: rotate(-10deg);}
+.award-cup::after {left: 87%; border-radius: 0 10px 31px 5px; transform: rotate(10deg);}
+.award-trophy-stem,.award-trophy-base {background: linear-gradient(100deg,#97591e,#f8ca6c 42%,#ffe8a4 55%,#bc7a2a 90%);}
+.award-trophy-stem {width: 20%; height: clamp(15px,3vw,34px); border-radius: 0 0 4px 4px;}
+.award-trophy-base {width: 62%; height: clamp(12px,2vw,20px); border-radius: 10px 10px 4px 4px;}
 .award-podium-title,.award-reader-title {margin: clamp(32px,5vw,58px) 0 10px; text-align: center; font-size: clamp(1.55rem,3.4vw,2.45rem); color: #fff2cc;}
 .award-categories {display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 25px;}
 .award-categories a {border: 1px solid #a3c9f16b; color: #eaf4ff; border-radius: 30px; padding: 8px 14px; background: #183e6b; font-size: .9rem; font-weight: 700;}
