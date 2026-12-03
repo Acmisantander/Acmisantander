@@ -721,7 +721,9 @@ permalink: /congreso-acmi/
 .program-pager .program-arrow:not(:disabled):hover{background:#e7f1fb}
 .program-pager .program-arrow:focus-visible{outline:3px solid #16805d;outline-offset:2px}
 @media(max-width:600px){.program-pager{grid-template-columns:40px minmax(0,1fr) 40px;gap:1px}.program-pager .program-scroll{padding-inline:4px}.program-pager .program-arrow{width:40px}}
-</style></head>
+</style>  <link rel="stylesheet" href="/congreso-acmi/premiacion/premiacion.css">
+  <script src="/congreso-acmi/premiacion/premiacion.js" defer></script>
+</head>
 
 <body>
   <div class="topbar">
@@ -757,6 +759,7 @@ permalink: /congreso-acmi/
           <li><a href="#ponentes">Ponentes</a></li><li><a href="#fotografias">Fotografías</a></li>
           <li><a href="#repositorio">Repositorio</a></li>
           <li><a href="#programa">Programa</a></li>
+          <li><a href="#premiacion">Premiación</a></li>
           <li><a href="#comunicados-acmi">Trabajos científicos</a></li>
            <li><a href="#certificados">Certificados</a></li>
            <li><a href="#foro-acmi">Foro</a></li>
@@ -780,9 +783,10 @@ permalink: /congreso-acmi/
 <article class="congreso-repo-card"><span class="congreso-repo-icon" aria-hidden="true">🎓</span><h3>Certificados</h3><p>Busca tu nombre y descarga el certificado individual de tu conferencia, póster impreso o e-póster.</p><a class="btn btn-primary" href="#certificados">Consultar certificados</a></article>
 <article class="congreso-repo-card"><span class="congreso-repo-icon" aria-hidden="true">📖</span><h3>Programa académico</h3><p>Conserva la programación de las dos jornadas de medicina interna en Bucaramanga.</p><a class="btn btn-light" href="#programa">Ver programa</a></article>
 <article class="congreso-repo-card"><span class="congreso-repo-icon" aria-hidden="true">🔬</span><h3>Trabajos del congreso</h3><p>Consulta el código del póster para buscar el certificado de participación.</p><a class="btn btn-light" href="#comunicados-acmi">Consultar código</a></article>
+<article class="congreso-repo-card"><span class="congreso-repo-icon" aria-hidden="true">🏅</span><h3>Premiación</h3><p>Presentación y certificados de los e-pósteres premiados.</p><a class="btn btn-light" href="#premiacion">Ver premiación</a></article>
 </div></div></section>
 <section class="section" id="certificados" aria-labelledby="certificados-title"><div class="container">
-<div class="section-heading"><span class="section-kicker">Congreso ACMI Bucaramanga 2026</span><h2 class="section-title" id="certificados-title">Certificados de participación</h2><p class="section-copy">Encuentra y descarga cada certificado de forma individual.</p></div>
+<div class="section-heading"><span class="section-kicker">Congreso ACMI Bucaramanga 2026</span><h2 class="section-title" id="certificados-title">Certificados de participación</h2><p class="section-copy">Encuentra y descarga cada certificado de forma individual.</p><a href="#premiacion">Consultar certificados de premiación</a></div>
 <div class="congreso-cert-box"><div class="congreso-cert-counts"><button type="button" id="cert-conference-shortcut" aria-pressed="false">38 conferencias</button><span>31 pósteres impresos</span><span>22 e-pósteres</span></div>
 <form class="congreso-cert-form" id="congreso-cert-form"><div><label for="congreso-cert-query">Nombre, correo, código o palabras del título</label><input id="congreso-cert-query" type="search" autocomplete="off"></div><div><label for="congreso-cert-type">Modalidad</label><select id="congreso-cert-type"><option value="">Todas las modalidades</option><option value="conferencia">Conferencias</option><option value="poster_impreso">Pósteres impresos</option><option value="e_poster">E-pósteres</option></select></div><button class="btn btn-primary" type="submit">Buscar certificado</button></form>
 
@@ -883,6 +887,79 @@ permalink: /congreso-acmi/
 
     
 
+    <section class="section awards-section" id="premiacion" aria-labelledby="premiacion-title">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-kicker">Congreso ACMI Bucaramanga 2026</span>
+      <h2 class="section-title" id="premiacion-title">Premiación del concurso de E-pósteres</h2>
+      <p class="section-copy">Consulta la presentación y descarga el certificado de cada trabajo premiado.</p>
+    </div>
+    <div class="award-reader" id="presentacion-premiacion" aria-label="Presentación de la premiación">
+      <div class="award-pages" tabindex="0" aria-label="Diapositivas. Usa las flechas del teclado para avanzar o retroceder.">
+        <a class="award-leaf" href="/congreso-acmi/premiacion/premiacion.pdf#page=1" target="_blank" rel="noopener" aria-label="Abrir diapositiva 1 en PDF · Portada de la premiación"><img src="/congreso-acmi/premiacion/diapositiva-01.webp" width="1201" height="675" alt="Portada de la premiación" loading="eager" decoding="async"></a><a class="award-leaf" href="/congreso-acmi/premiacion/premiacion.pdf#page=2" target="_blank" rel="noopener" aria-label="Abrir diapositiva 2 en PDF · Categoría Casos clínicos"><img src="/congreso-acmi/premiacion/diapositiva-02.webp" width="1201" height="675" alt="Categoría Casos clínicos" loading="lazy" decoding="async"></a><a class="award-leaf" href="/congreso-acmi/premiacion/premiacion.pdf#page=3" target="_blank" rel="noopener" aria-label="Abrir diapositiva 3 en PDF · Segundo puesto en Casos clínicos · ASA014"><img src="/congreso-acmi/premiacion/diapositiva-03.webp" width="1201" height="675" alt="Segundo puesto en Casos clínicos · ASA014" loading="lazy" decoding="async"></a><a class="award-leaf" href="/congreso-acmi/premiacion/premiacion.pdf#page=4" target="_blank" rel="noopener" aria-label="Abrir diapositiva 4 en PDF · Primer puesto en Casos clínicos · ASA007"><img src="/congreso-acmi/premiacion/diapositiva-04.webp" width="1201" height="675" alt="Primer puesto en Casos clínicos · ASA007" loading="lazy" decoding="async"></a><a class="award-leaf" href="/congreso-acmi/premiacion/premiacion.pdf#page=5" target="_blank" rel="noopener" aria-label="Abrir diapositiva 5 en PDF · Categoría Propuestas de investigación"><img src="/congreso-acmi/premiacion/diapositiva-05.webp" width="1201" height="675" alt="Categoría Propuestas de investigación" loading="lazy" decoding="async"></a><a class="award-leaf" href="/congreso-acmi/premiacion/premiacion.pdf#page=6" target="_blank" rel="noopener" aria-label="Abrir diapositiva 6 en PDF · Segundo puesto en Propuestas de investigación · ASB007"><img src="/congreso-acmi/premiacion/diapositiva-06.webp" width="1201" height="675" alt="Segundo puesto en Propuestas de investigación · ASB007" loading="lazy" decoding="async"></a><a class="award-leaf" href="/congreso-acmi/premiacion/premiacion.pdf#page=7" target="_blank" rel="noopener" aria-label="Abrir diapositiva 7 en PDF · Primer puesto en Propuestas de investigación · ASA011"><img src="/congreso-acmi/premiacion/diapositiva-07.webp" width="1201" height="675" alt="Primer puesto en Propuestas de investigación · ASA011" loading="lazy" decoding="async"></a><a class="award-leaf" href="/congreso-acmi/premiacion/premiacion.pdf#page=8" target="_blank" rel="noopener" aria-label="Abrir diapositiva 8 en PDF · Categoría Investigaciones completas"><img src="/congreso-acmi/premiacion/diapositiva-08.webp" width="1201" height="675" alt="Categoría Investigaciones completas" loading="lazy" decoding="async"></a><a class="award-leaf" href="/congreso-acmi/premiacion/premiacion.pdf#page=9" target="_blank" rel="noopener" aria-label="Abrir diapositiva 9 en PDF · Segundo puesto en Investigaciones completas · ASC008"><img src="/congreso-acmi/premiacion/diapositiva-09.webp" width="1201" height="675" alt="Segundo puesto en Investigaciones completas · ASC008" loading="lazy" decoding="async"></a><a class="award-leaf" href="/congreso-acmi/premiacion/premiacion.pdf#page=10" target="_blank" rel="noopener" aria-label="Abrir diapositiva 10 en PDF · Primer puesto en Investigaciones completas · ASC011"><img src="/congreso-acmi/premiacion/diapositiva-10.webp" width="1201" height="675" alt="Primer puesto en Investigaciones completas · ASC011" loading="lazy" decoding="async"></a><a class="award-leaf" href="/congreso-acmi/premiacion/premiacion.pdf#page=11" target="_blank" rel="noopener" aria-label="Abrir diapositiva 11 en PDF · Felicitaciones a los ganadores"><img src="/congreso-acmi/premiacion/diapositiva-11.webp" width="1201" height="675" alt="Felicitaciones a los ganadores" loading="lazy" decoding="async"></a>
+      </div>
+      <div class="award-controls" hidden>
+        <button type="button" data-award-step="-1" aria-label="Diapositiva anterior">‹</button>
+        <output aria-live="polite">1 de 11</output>
+        <button type="button" data-award-step="1" aria-label="Diapositiva siguiente">›</button>
+      </div>
+    </div>
+    <div class="award-reader-actions"><a class="btn btn-light" href="/congreso-acmi/premiacion/premiacion.pdf" download>Descargar presentación (PDF)</a></div>
+    <h3 class="award-podium-title">Podio por categoría</h3>
+    <nav class="award-categories" aria-label="Categorías premiadas">
+      <a href="#categoria-premiacion-1">Casos clínicos</a><a href="#categoria-premiacion-2">Propuestas de investigación</a><a href="#categoria-premiacion-3">Investigaciones completas</a>
+    </nav>
+    <section class="award-category" id="categoria-premiacion-1" aria-labelledby="categoria-premiacion-titulo-1"><h3 id="categoria-premiacion-titulo-1">Casos clínicos</h3><div class="award-podium"><article class="award-place award-place-1" id="asa007">
+          <div class="award-medal" aria-hidden="true">1</div>
+          <p class="award-position">Primer puesto <span>· ASA007</span></p>
+          <h4>Elefantiasis, trombosis y masas renales: cuando el SAF no explica todo</h4>
+          <div class="award-card-actions">
+            <a class="btn btn-primary" href="/congreso-acmi/premiacion/certificado-asa007.pdf" download aria-label="Descargar certificado ASA007 · Primer puesto">Descargar certificado</a>
+            <a class="award-slide-link" href="/congreso-acmi/premiacion/premiacion.pdf#page=4" data-award-go="4">Ver diapositiva</a>
+          </div>
+        </article><article class="award-place award-place-2" id="asa014">
+          <div class="award-medal" aria-hidden="true">2</div>
+          <p class="award-position">Segundo puesto <span>· ASA014</span></p>
+          <h4>Histoplasmosis diseminada: un imitador de enfermedad linfoproliferativa en VIH avanzado</h4>
+          <div class="award-card-actions">
+            <a class="btn btn-primary" href="/congreso-acmi/premiacion/certificado-asa014.pdf" download aria-label="Descargar certificado ASA014 · Segundo puesto">Descargar certificado</a>
+            <a class="award-slide-link" href="/congreso-acmi/premiacion/premiacion.pdf#page=3" data-award-go="3">Ver diapositiva</a>
+          </div>
+        </article></div></section><section class="award-category" id="categoria-premiacion-2" aria-labelledby="categoria-premiacion-titulo-2"><h3 id="categoria-premiacion-titulo-2">Propuestas de investigación</h3><div class="award-podium"><article class="award-place award-place-1" id="asa011">
+          <div class="award-medal" aria-hidden="true">1</div>
+          <p class="award-position">Primer puesto <span>· ASA011</span></p>
+          <h4>PROMETEO: Trasplante intraarterial de células estromales mesenquimales de cordón umbilical tras reperfusión exitosa en ACV isquémico agudo</h4>
+          <div class="award-card-actions">
+            <a class="btn btn-primary" href="/congreso-acmi/premiacion/certificado-asa011.pdf" download aria-label="Descargar certificado ASA011 · Primer puesto">Descargar certificado</a>
+            <a class="award-slide-link" href="/congreso-acmi/premiacion/premiacion.pdf#page=7" data-award-go="7">Ver diapositiva</a>
+          </div>
+        </article><article class="award-place award-place-2" id="asb007">
+          <div class="award-medal" aria-hidden="true">2</div>
+          <p class="award-position">Segundo puesto <span>· ASB007</span></p>
+          <h4>Riesgo de arritmia en el síndrome ovárico metabólico poliendocrino: revisión sistemática y metaanálisis del sustrato electrocardiográfico, el remodelado auricular y los desenlaces clínicos</h4>
+          <div class="award-card-actions">
+            <a class="btn btn-primary" href="/congreso-acmi/premiacion/certificado-asb007.pdf" download aria-label="Descargar certificado ASB007 · Segundo puesto">Descargar certificado</a>
+            <a class="award-slide-link" href="/congreso-acmi/premiacion/premiacion.pdf#page=6" data-award-go="6">Ver diapositiva</a>
+          </div>
+        </article></div></section><section class="award-category" id="categoria-premiacion-3" aria-labelledby="categoria-premiacion-titulo-3"><h3 id="categoria-premiacion-titulo-3">Investigaciones completas</h3><div class="award-podium"><article class="award-place award-place-1" id="asc011">
+          <div class="award-medal" aria-hidden="true">1</div>
+          <p class="award-position">Primer puesto <span>· ASC011</span></p>
+          <h4>Evaluación del ID-BactER Score para la estratificación de bacteriemia adquirida en la comunidad en el servicio de urgencias en un Hospital Universitario de Santander</h4>
+          <div class="award-card-actions">
+            <a class="btn btn-primary" href="/congreso-acmi/premiacion/certificado-asc011.pdf" download aria-label="Descargar certificado ASC011 · Primer puesto">Descargar certificado</a>
+            <a class="award-slide-link" href="/congreso-acmi/premiacion/premiacion.pdf#page=10" data-award-go="10">Ver diapositiva</a>
+          </div>
+        </article><article class="award-place award-place-2" id="asc008">
+          <div class="award-medal" aria-hidden="true">2</div>
+          <p class="award-position">Segundo puesto <span>· ASC008</span></p>
+          <h4>Obesidad como comorbilidad en asma: control, exacerbaciones y calidad de vida</h4>
+          <div class="award-card-actions">
+            <a class="btn btn-primary" href="/congreso-acmi/premiacion/certificado-asc008.pdf" download aria-label="Descargar certificado ASC008 · Segundo puesto">Descargar certificado</a>
+            <a class="award-slide-link" href="/congreso-acmi/premiacion/premiacion.pdf#page=9" data-award-go="9">Ver diapositiva</a>
+          </div>
+        </article></div></section>
+  </div>
+</section>
     <section class="section congress-poster-display" id="afiche"><div class="container poster-display-grid"><div><span class="section-kicker">Material oficial</span><h2 class="section-title">Afiche del Congreso ACMI Bucaramanga 2026</h2><p class="section-copy">30 y 31 de octubre de 2026.</p><div class="actions"><a class="btn btn-light" data-view-poster href="/ACMI%20CONGRESO%20BUCARAMANGA.jpg">Ampliar afiche</a><a class="btn btn-primary" href="/ACMI%20CONGRESO%20BUCARAMANGA.jpg" download>Descargar afiche</a></div></div><a class="poster-display-art" data-view-poster href="/ACMI%20CONGRESO%20BUCARAMANGA.jpg" aria-label="Ampliar afiche oficial del Congreso"><img src="/ACMI%20CONGRESO%20BUCARAMANGA.jpg" alt="Afiche oficial del Congreso ACMI Bucaramanga 2026" loading="lazy" decoding="async"></a></div></section><dialog id="poster-display-modal" aria-label="Afiche del Congreso ACMI Bucaramanga 2026"><form method="dialog"><button class="btn btn-light" aria-label="Cerrar afiche">Cerrar ×</button></form><img alt="Afiche oficial del Congreso ACMI Bucaramanga 2026"></dialog>
 
     <section class="section forum-section" id="foro-acmi">
