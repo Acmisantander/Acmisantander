@@ -62,9 +62,11 @@
 .award-place-1 {--award-edge: #e4b666; --award-paper: #fff4d9; --award-step: #d99a37; --award-light: #fbdf94; --award-rise: 23px;}
 .award-place-2 {--award-edge: #9cb6c8; --award-paper: #edf7fe; --award-step: #8aa9bd; --award-light: #d4e6ee; --award-rise: 12px; margin-top: 11px;}
 .award-step {height: var(--award-rise); margin: 3px calc(-1 * clamp(12px,2vw,24px)) 0; border-top: 3px solid var(--award-light); background: linear-gradient(115deg,var(--award-step),var(--award-light) 83%); flex-shrink: 0;}
-.award-position {margin: 0; font-weight: 850; color: #143950;}
-.award-position span:not(.award-rank-icon) {font-size: .83rem; color: #385265;}
-.award-rank-icon {display: inline-block; margin-right: 4px; font-size: 1.4rem; vertical-align: middle;}
+.award-position {display: flex; align-items: center; gap: 12px; min-height: 78px; margin: 0; color: #56330b;}
+.award-position strong {display: block; font-size: clamp(1.25rem,2.4vw,1.8rem); font-weight: 900; line-height: 1.1; letter-spacing: -.025em; text-transform: uppercase;}
+.award-place-2 .award-position {color: #183753;}
+.award-work-code {display: block; margin-top: 4px; font-size: .85rem; font-weight: 800; letter-spacing: .045em;}
+.award-rank-rosette {display: block; width: 58px; height: 76px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 4px 4px #1b2b4025);}
 .award-place h4 {line-height: 1.32; margin: 0; overflow-wrap: anywhere; font-size: clamp(.99rem,1.9vw,1.26rem);}
 .award-card-actions {display: flex; flex-wrap: wrap; align-items: center; gap: 6px 13px; padding-top: 5px; margin-top: auto;}
 .award-card-actions .btn {min-height: 44px; padding: 9px 13px; font-size: .86rem;}
@@ -96,4 +98,26 @@
 @media (prefers-reduced-motion: reduce) {
   .award-place {transition: none;}
   .award-celebrate {display: none;}
+}
+
+.award-hero-actions {display: flex; flex-wrap: wrap; align-items: center; gap: 13px 19px;}
+.award-notice-shortcut {color: #e3f2ff; text-decoration: underline; text-underline-offset: 4px; font-weight: 750;}
+.award-notice-shortcut:hover {color: #fff2cc;}
+.award-notice {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(150px,235px); align-items: center; gap: clamp(16px,4vw,45px);
+  max-width: 980px; margin: 34px auto 0; padding: clamp(16px,3.6vw,38px);
+  border-radius: 20px; border: 1px solid #91bfee57; background: linear-gradient(130deg,#204977,#112c50);
+  color: #e8f3ff; box-shadow: 0 10px 25px #06183255;
+}
+.award-notice h3 {margin: 0 0 9px; color: #fff2cc; font-size: clamp(1.45rem,3vw,2.2rem);}
+.award-notice p {margin: 0 0 12px;}
+.award-notice ul {margin: 0 0 17px; padding-left: 1.3em; list-style: disc;}
+.award-notice-email a {color: #fff2cc; overflow-wrap: anywhere; font-weight: 800; text-decoration: underline; text-underline-offset: 4px;}
+.award-notice-actions .btn {min-height: 44px;}
+.award-notice-preview {display: block; max-width: 235px; justify-self: center; overflow: hidden; color: #112c50; border-radius: 10px; background: #fff; box-shadow: 0 10px 24px #05193570;}
+.award-notice-preview img {display: block; width: 100%; height: auto;}
+.award-notice-preview span {display: block; padding: 9px; text-align: center; font-size: .85rem; font-weight: 800; background: #eaf3fd;}
+@media (max-width: 650px) {
+  .award-hero-actions {justify-content: center;}
+  .award-notice {grid-template-columns: minmax(0,1fr);}
 }
