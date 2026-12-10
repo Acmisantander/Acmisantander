@@ -219,7 +219,8 @@
       border:1px solid rgba(20,63,125,0.08);
     }
 
-    .acmi-site-dropdown:hover .acmi-site-dropdown-menu{
+    .acmi-site-dropdown summary{cursor:pointer}
+    .acmi-site-dropdown[open] .acmi-site-dropdown-menu{
       display:block;
     }
 
@@ -404,13 +405,9 @@
             Educación médica continuada
           </a>
 
-          <span class="acmi-site-dropdown">
-
-            <a class="acmi-site-nav-link" href="{{ site.baseurl }}/magazine/">
-              Magazine ▾
-            </a>
-
+          <details class="acmi-site-dropdown"><summary class="acmi-site-nav-link">Magazine</summary>
             <span class="acmi-site-dropdown-menu">
+              <a class="acmi-site-dropdown-link" href="{{ site.baseurl }}/magazine/">Ir a Magazine</a>
 
               <a class="acmi-site-dropdown-link" href="{{ site.baseurl }}/magazine/#articulo-academico">
                 Artículos académicos
@@ -443,7 +440,7 @@
 
             </span>
 
-          </span>
+          </details>
 
           <a class="acmi-site-nav-link" href="{{ site.baseurl }}/repositorio-eventos/">
             Eventos
