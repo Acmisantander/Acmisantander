@@ -827,17 +827,27 @@ permalink: /magazine/
       <p>Magazine ACMI es un espacio para compartir investigación, noticias y opiniones sobre medicina interna. Aquí encontrarás trabajos científicos, experiencias de la práctica clínica y temas de formación y actualidad de la especialidad. Invitamos a toda la comunidad a participar con sus publicaciones.</p></div>
       <div class="magazine-hero-actions"><a class="editorial-primary" href="/magazine/enviar-manuscrito/">Enviar manuscrito <span aria-hidden="true">↗</span></a><a class="magazine-hero-manual" href="/magazine/manual-publicacion/">Manual de publicación <span aria-hidden="true">→</span></a></div>
     </div>
-<section class="edition-index" id="destacados-magazine" aria-labelledby="indice-title">
-<h2 id="indice-title">Explorar Magazine</h2>
-<details name="magazine-edition" open><summary>Artículos académicos</summary><div class="edition-spread"><div class="edition-story"><h3>¿Qué inteligencia artificial puede usar hoy un internista, y para qué?</h3><p>Una guía sobre la evidencia, el costo y los límites de las herramientas disponibles en Colombia.</p><a href="/magazine/inteligencia-artificial-internista/">Leer artículo <span aria-hidden="true">↗</span></a><a class="edition-archive" href="#articulo-academico">Ver sección</a></div></div></details>
-{% if portada_noticia %}<details name="magazine-edition"><summary>Noticias</summary><div class="edition-spread"><div class="edition-index-photo{% if portada_noticia.path contains 'eleccion-junta-acmi-santander' %} junta-retrato{% endif %}">{% if portada_noticia.path contains 'eleccion-junta-acmi-santander' %}<img src="https://raw.githubusercontent.com/Acmisantander/Acmisantander/main/_posts/Junta%20directiva%20saliente.webp" alt="" loading="lazy" decoding="async">{% elsif portada_noticia.cover %}<img src="{{ portada_noticia.cover | relative_url }}" alt="" loading="lazy" decoding="async">{% else %}<strong aria-hidden="true">ACMI</strong>{% endif %}</div>
-          <div class="edition-story"><h3>{{ portada_noticia.title | escape }}</h3>{% if portada_noticia.excerpt %}<p>{{ portada_noticia.excerpt | strip_html | truncate: 145 }}</p>{% endif %}<a href="{{ portada_noticia.url | relative_url }}">Leer noticia <span aria-hidden="true">↗</span></a><a class="edition-archive" href="#noticias">Ver sección</a></div></div></details>
-{% endif %}
-{% if portada_opinion %}<details name="magazine-edition"><summary>Opinión</summary><div class="edition-spread"><div class="edition-story"><h3>{{ portada_opinion.title | escape }}</h3>{% if portada_opinion.excerpt %}<p>{{ portada_opinion.excerpt | strip_html | truncate: 145 }}</p>{% endif %}<a href="{{ portada_opinion.url | relative_url }}">Leer columna <span aria-hidden="true">↗</span></a><a class="edition-archive" href="#opinion">Ver sección</a></div></div></details>
-{% endif %}
-<details name="magazine-edition"><summary>Salón de Pósteres ACMI</summary><div class="edition-spread"><div class="edition-mosaic" aria-hidden="true"><img src="/magazine/posteres-2026/asa007.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asa011.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asc011.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asa014.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asb007.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asc008.webp" alt="" loading="lazy" width="920" height="518"></div>
-          <div class="edition-story"><p>Los seis trabajos premiados en el Congreso ACMI Bucaramanga 2026.</p><a href="#posteres-premiados">Ver la exhibición →</a></div></div></details>
-</section>
+
+    <div class="acmi-editorial-showcase" id="destacados-magazine">
+      <h2 class="edition-name">Explora Magazine</h2>
+      <div class="acmi-edition-stage">
+        <article data-edition-panel="academic" class="edition-academic">
+          <div class="acmi-edition-copy"><span class="acmi-editorial-label">LECTURA DESTACADA</span><h2>¿Qué inteligencia artificial puede usar hoy un internista, y para qué?</h2><p>Una guía sobre la evidencia, el costo y los límites de las herramientas disponibles en Colombia.</p><a href="/magazine/inteligencia-artificial-internista/">Leer artículo <span aria-hidden="true">↗</span></a></div>
+        </article>
+        {% if portada_noticia %}<article data-edition-panel="news" class="edition-news">
+          <div class="acmi-edition-copy"><span class="acmi-editorial-label">ACTUALIDAD DEL CAPÍTULO</span><h2>{{ portada_noticia.title | escape }}</h2>{% if portada_noticia.excerpt %}<p>{{ portada_noticia.excerpt | strip_html | truncate: 145 }}</p>{% endif %}<a href="{{ portada_noticia.url | relative_url }}">Leer noticia <span aria-hidden="true">↗</span></a></div>
+          <div class="acmi-edition-art{% if portada_noticia.path contains 'eleccion-junta-acmi-santander' %} junta-retrato{% endif %}">{% if portada_noticia.path contains 'eleccion-junta-acmi-santander' %}<img src="https://raw.githubusercontent.com/Acmisantander/Acmisantander/main/_posts/Junta%20directiva%20saliente.webp" alt="" loading="lazy" decoding="async">{% elsif portada_noticia.cover %}<img src="{{ portada_noticia.cover | relative_url }}" alt="" loading="lazy" decoding="async">{% else %}<strong aria-hidden="true">ACMI</strong>{% endif %}</div>
+        </article>{% endif %}
+        {% if portada_opinion %}<article data-edition-panel="opinion" class="edition-opinion">
+          <div class="acmi-edition-copy"><span class="acmi-editorial-label">COLUMNA DE OPINIÓN</span><h2>{{ portada_opinion.title | escape }}</h2>{% if portada_opinion.excerpt %}<p>{{ portada_opinion.excerpt | strip_html | truncate: 145 }}</p>{% endif %}<a href="{{ portada_opinion.url | relative_url }}">Leer columna <span aria-hidden="true">↗</span></a></div>
+        </article>{% endif %}
+        <article data-edition-panel="posters">
+          <div class="edition-mosaic" aria-hidden="true"><img src="/magazine/posteres-2026/asa007.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asa011.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asc011.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asa014.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asb007.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asc008.webp" alt="" loading="lazy" width="920" height="518"></div>
+          <div class="acmi-edition-copy"><h2>Salón de Pósteres ACMI</h2><p>Los seis trabajos premiados en el Congreso ACMI Bucaramanga 2026.</p><a href="#posteres-premiados">Ver la exhibición →</a></div>
+        </article>
+      </div>
+      
+    </div>
   </div>
 </header>
 
@@ -1280,21 +1290,23 @@ permalink: /magazine/
 .acmi-edition-switch [data-step]{border-radius:100%;width:44px;padding:0;font-size:25px}
 .edition-mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:5px;background:#102c49}
 .edition-mosaic img{display:block;width:100%;height:auto}
-.edition-index{max-width:850px;margin:26px auto 0;padding:clamp(16px,4vw,40px);text-align:left;background:#fffdf6;color:#102f51;border-top:5px solid #126754;box-shadow:0 8px 24px #152d4b12}
-.edition-index>h2{font:600 clamp(1.6rem,4vw,2.6rem)/1.1 Georgia,serif;margin:0 0 18px;color:#133857}
-.edition-index details{border-top:1px solid #c7cec4}
-.edition-index summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:6px 1px;cursor:pointer;color:#234c5e;font-weight:750;list-style:none}
-.edition-index summary::-webkit-details-marker{display:none}
-.edition-index summary:after{content:"+";color:#076852;font-size:1.25em}
-.edition-index details[open]>summary:after{content:"−"}
-.edition-spread{display:flow-root;padding:7px 0 23px}
-.edition-story h3{font:600 clamp(1.55rem,3.4vw,2.65rem)/1.12 Georgia,serif;margin:0 0 12px;color:#113659;max-width:32ch}
-.edition-story p{font:400 1rem/1.6 Lato,sans-serif;color:#374b59;max-width:60ch;margin:0 0 12px}
-.edition-story a{display:inline-block;padding:6px 0;color:#0a6052;font-weight:750;text-underline-offset:4px}
-.edition-story .edition-archive{margin-left:20px;color:#425b70}
-.edition-index-photo,.edition-index .edition-mosaic{float:right;width:42%;margin:0 0 12px 18px}
-.edition-index-photo img{width:100%;display:block;aspect-ratio:1.8;object-fit:cover;object-position:center 15%}
-@media(max-width:620px){.edition-index-photo,.edition-index .edition-mosaic{float:none;width:100%;margin:0 0 14px}.edition-index-photo img{aspect-ratio:2.5}}
+.acmi-editorial-showcase .acmi-edition-stage.is-deck{display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate;overflow:hidden;padding:12px 0 26px}
+.acmi-edition-stage.is-deck article{grid-area:1/1;width:min(76%,450px);justify-self:center;align-self:stretch;transition:transform .35s ease;cursor:pointer}
+.acmi-edition-stage.is-deck [data-position=center]{z-index:2}
+.acmi-edition-stage.is-deck [data-position=left]{transform:translateX(-51%) rotate(-6deg) scale(.82);z-index:1}
+.acmi-edition-stage.is-deck [data-position=right]{transform:translateX(51%) rotate(6deg) scale(.82);z-index:1}
+.acmi-edition-stage.is-deck [data-position=off]{display:none}
+.acmi-editorial-showcase .acmi-deck-toolbar{--deck-line:#c4d4e4;--deck-navy:#143f70;margin:12px auto}
+@media(prefers-reduced-motion:reduce){.acmi-edition-stage.is-deck article{transition:none}}
+#destacados-magazine .edition-name{margin:20px auto 8px;text-align:center;color:#143f70;font:600 clamp(1.8rem,4vw,2.8rem)/1.12 Georgia,serif}
+#destacados-magazine .edition-academic{background:radial-gradient(ellipse at 100% 0,#197466 0,transparent 50%),#0c294c;border-left:7px solid #52bd97}
+#destacados-magazine .edition-academic h2{font:600 clamp(1.6rem,4vw,2.25rem)/1.13 Georgia,serif;color:white}
+#destacados-magazine .edition-opinion{background:#fff9ed;border-top:5px solid #ac793d}
+#destacados-magazine .edition-opinion h2{font:italic 600 clamp(1.5rem,4vw,2.1rem)/1.16 Georgia,serif;color:#413427}
+#destacados-magazine [data-edition-panel=posters]{border-top:5px solid #147966}
+#destacados-magazine .edition-mosaic{gap:5px;padding:10px;background:#10344c}
+#destacados-magazine .acmi-edition-stage.is-deck [data-position=left]{transform:perspective(850px) translateX(-54%) rotateY(18deg) scale(.83)}
+#destacados-magazine .acmi-edition-stage.is-deck [data-position=right]{transform:perspective(850px) translateX(54%) rotateY(-18deg) scale(.83)}
 .acmi-magazine-nav>.container{justify-content:center}
 .magazine-menu{position:relative;z-index:8}
 .magazine-menu summary{font-weight:800;color:#153e6b;cursor:pointer;padding:8px 13px;background:#eef5fb;border:1px solid #bdcfe2;border-radius:8px}
@@ -1401,9 +1413,9 @@ html:has(.magazine-page){scroll-behavior:smooth}
 </style>
 <script>
 (() => {
- for (const [id,label,counter] of [['noticias','Noticias','noticias'],['opinion','Opinión','columnas']]) {
+ for (const [id,label,counter] of [['destacados-magazine','Destacados','destacados'],['noticias','Noticias','noticias'],['opinion','Opinión','columnas']]) {
   const section=document.getElementById(id);
-  const track=section?.querySelector('.magazine-grid');
+  const track=section?.querySelector('.acmi-edition-stage, .magazine-grid');
   if(!track)continue;
   const cards=[...track.children];
   if(cards.length<2)continue;
@@ -1412,7 +1424,7 @@ html:has(.magazine-page){scroll-behavior:smooth}
   function button(text, name){const el=document.createElement('button');el.type='button';el.textContent=text;el.setAttribute('aria-label',name);return el;}
   const prev=button('‹','Anterior en '+label),next=button('›','Siguiente en '+label),deck=button('Vitrina 3D','Vitrina 3D de '+label),all=button('Ver todas','Ver todas en '+label),status=document.createElement('span');
   prev.dataset.step='-1';next.dataset.step='1';deck.dataset.view='deck';all.dataset.view='all';status.setAttribute('role','status');
-  bar.append(prev,status,next,deck,all);track.before(bar);
+  if(id==="destacados-magazine"){bar.append(prev,status,next);}else{bar.append(prev,status,next,deck,all);}track.before(bar);
   const tabStops=cards.map(c=>[...c.querySelectorAll('a[href],button')].map(l=>[l,l.getAttribute('tabindex')]));
   let index=0,overview=false,start,suppressClick=false;
   const selectors=[...section.querySelectorAll('[data-edition]')];
