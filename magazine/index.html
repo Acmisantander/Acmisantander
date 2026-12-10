@@ -843,13 +843,17 @@ permalink: /magazine/
         {% if portada_opinion %}<article data-edition-panel="opinion" class="edition-opinion">
           <div class="acmi-edition-copy"><span class="acmi-editorial-label">COLUMNA DE OPINIÓN</span><h2>{{ portada_opinion.title | escape }}</h2>{% if portada_opinion.excerpt %}<p>{{ portada_opinion.excerpt | strip_html | truncate: 145 }}</p>{% endif %}<a href="{{ portada_opinion.url | relative_url }}">Leer columna <span aria-hidden="true">↗</span></a></div>
         </article>{% endif %}
+        <article data-edition-panel="posters">
+          <div class="edition-mosaic" aria-hidden="true"><img src="/magazine/posteres-2026/asa007.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asa011.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asc011.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asa014.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asb007.webp" alt="" loading="lazy" width="920" height="518"><img src="/magazine/posteres-2026/asc008.webp" alt="" loading="lazy" width="920" height="518"></div>
+          <div class="acmi-edition-copy"><h2>Salón de Pósteres ACMI</h2><p>Los seis trabajos premiados en el Congreso ACMI Bucaramanga 2026.</p><a href="#posteres-premiados">Ver la exhibición →</a></div>
+        </article>
       </div>
-      <div class="acmi-edition-switch" aria-label="Elegir contenido destacado"><button type="button" data-step="-1" aria-label="Destacado anterior">‹</button>
+      <div class="acmi-edition-switch" aria-label="Elegir contenido destacado">
         <button type="button" data-edition="academic" aria-pressed="true"><small>01</small> Artículo académico</button>
         {% if portada_noticia %}<button type="button" data-edition="news" aria-pressed="false"><small>02</small> Noticias</button>{% endif %}
         {% if portada_opinion %}<button type="button" data-edition="opinion" aria-pressed="false"><small>03</small> Opinión</button>{% endif %}
-      <a class="salon-switch-link" href="#posteres-premiados">Salón de Pósteres ACMI</a>
-      <button type="button" data-step="1" aria-label="Siguiente destacado">›</button></div>
+      <button type="button" data-edition="posters" aria-pressed="false">Salón de Pósteres ACMI</button>
+      </div>
     </div>
   </div>
 </header>
@@ -1265,35 +1269,6 @@ permalink: /magazine/
 </style>
 <script>
 (()=>{
-const root=document.querySelector('.acmi-editorial-showcase'),stage=root.querySelector('.acmi-edition-stage');
-const buttons=[...root.querySelectorAll('[data-edition]')],panels=[...stage.children];let i=0;
-function show(next){
- i=(next+buttons.length)%buttons.length;
- root.classList.add('fan-ready');
- panels.forEach((panel,j)=>{
-  const diff=(j-i+buttons.length)%buttons.length;
-  panel.dataset.side=diff===0?'center':diff===1?'right':'left';
- });
- buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
-}
-buttons.forEach((button,j)=>button.addEventListener('click',()=>show(j)));
-root.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>show(i+Number(b.dataset.step))));
-panels.forEach((panel,j)=>panel.addEventListener('click',e=>{if(!e.target.closest('a')&&!window.getSelection()?.toString())show(j);}));
-show(0);
-root.addEventListener('keydown',e=>{
- if(e.altKey||e.metaKey||e.ctrlKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
- const d=e.key==='ArrowRight'?1:-1;
- e.preventDefault();show(i+d,d);buttons[i].focus();
-});
-let start;
-stage.addEventListener('pointerdown',e=>{if(e.isPrimary)start={x:e.clientX,y:e.clientY};});
-stage.addEventListener('pointercancel',()=>{start=null;});
-stage.addEventListener('pointerup',e=>{
- if(!start)return;
- const x=e.clientX-start.x,y=e.clientY-start.y;
- start=null;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.4)show(i+(x<0?1:-1),x<0?1:-1);
-});
-stage.querySelectorAll('img').forEach(img=>img.draggable=false);
 const nav=document.querySelector('.acmi-magazine-nav'),links=[...nav.querySelectorAll('a')];
 function highlight(){links.forEach(link=>link.getAttribute('href')===location.hash?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));}
 nav.querySelector('details').addEventListener('click',e=>{if(e.target.closest('a'))nav.querySelector('details').open=false;});
@@ -1327,16 +1302,16 @@ addEventListener('hashchange',highlight);highlight();
 
 .acmi-edition-switch{justify-content:center;flex-wrap:wrap;overflow:visible;margin:25px 0 0}
 .acmi-edition-switch [data-step]{border-radius:100%;width:44px;padding:0;font-size:25px}
-@media(min-width:820px){
-.acmi-edition-stage{height:clamp(350px,36vw,425px);display:block}
-.acmi-edition-stage::before{content:"";position:absolute;inset:auto 10% -16px;height:24px;border-radius:50%;background:#294d7330;filter:blur(9px)}
-.fan-ready .acmi-edition-stage article{position:absolute;left:50%;top:0;width:34%;height:100%;transition:transform .43s ease,box-shadow .43s ease;transform:translateX(-50%) rotate(-3deg);z-index:2;cursor:pointer}
-.fan-ready .acmi-edition-stage article[data-side=left]{transform:translateX(-140%) translateY(15px) rotate(-8deg) scale(.90);z-index:1}
-.fan-ready .acmi-edition-stage article[data-side=right]{transform:translateX(40%) translateY(15px) rotate(8deg) scale(.90);z-index:1}
-.fan-ready .acmi-edition-stage article:focus-within{z-index:4}
-.fan-ready .acmi-edition-stage article[data-side=center]{box-shadow:0 14px 25px #263e6650}
-}
-@media(prefers-reduced-motion:reduce){.fan-ready .acmi-edition-stage article{transition:none}}
+.edition-mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:5px;background:#102c49}
+.edition-mosaic img{display:block;width:100%;height:auto}
+.acmi-editorial-showcase .acmi-edition-stage.is-deck{display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate;overflow:hidden;padding:12px 0 26px}
+.acmi-edition-stage.is-deck article{grid-area:1/1;width:min(76%,450px);justify-self:center;align-self:stretch;transition:transform .35s ease;cursor:pointer}
+.acmi-edition-stage.is-deck [data-position=center]{z-index:2}
+.acmi-edition-stage.is-deck [data-position=left]{transform:translateX(-51%) rotate(-6deg) scale(.82);z-index:1}
+.acmi-edition-stage.is-deck [data-position=right]{transform:translateX(51%) rotate(6deg) scale(.82);z-index:1}
+.acmi-edition-stage.is-deck [data-position=off]{display:none}
+.acmi-editorial-showcase .acmi-deck-toolbar{--deck-line:#c4d4e4;--deck-navy:#143f70;margin:12px auto}
+@media(prefers-reduced-motion:reduce){.acmi-edition-stage.is-deck article{transition:none}}
 .acmi-magazine-nav>.container{justify-content:center}
 .magazine-menu{position:relative;z-index:8}
 .magazine-menu summary{font-weight:800;color:#153e6b;cursor:pointer;padding:8px 13px;background:#eef5fb;border:1px solid #bdcfe2;border-radius:8px}
@@ -1443,10 +1418,11 @@ html:has(.magazine-page){scroll-behavior:smooth}
 </style>
 <script>
 (() => {
- for (const [id,label,counter] of [['noticias','Noticias','noticias'],['opinion','Opinión','columnas']]) {
-  const track=document.querySelector('#'+id+' .magazine-grid');
+ for (const [id,label,counter] of [['destacados-magazine','Destacados','destacados'],['noticias','Noticias','noticias'],['opinion','Opinión','columnas']]) {
+  const section=document.getElementById(id);
+  const track=section?.querySelector('.acmi-edition-stage, .magazine-grid');
   if(!track)continue;
-  const cards=[...track.querySelectorAll(':scope > .magazine-card')];
+  const cards=[...track.children];
   if(cards.length<2)continue;
   track.classList.add('acmi-deck','is-deck');track.tabIndex=0;track.setAttribute('role','region');
   const bar=document.createElement('div');bar.className='acmi-deck-toolbar';bar.setAttribute('role','group');bar.setAttribute('aria-label','Vistas de '+label);
@@ -1456,9 +1432,11 @@ html:has(.magazine-page){scroll-behavior:smooth}
   bar.append(prev,status,next,deck,all);track.before(bar);
   const tabStops=cards.map(c=>[...c.querySelectorAll('a[href],button')].map(l=>[l,l.getAttribute('tabindex')]));
   let index=0,overview=false,start,suppressClick=false;
+  const selectors=[...section.querySelectorAll('[data-edition]')];
+  selectors.forEach((selector,j)=>selector.onclick=()=>{overview=false;update(j);});
   const wrap=i=>(i+cards.length)%cards.length;
   function update(i=index){
-   index=wrap(i);track.classList.toggle('is-deck',!overview);
+   index=wrap(i);selectors.forEach((selector,j)=>selector.setAttribute('aria-pressed',String(!overview&&j===index)));track.classList.toggle('is-deck',!overview);
    track.setAttribute('aria-label',overview?label+' · vista panorámica':label+' · usa las flechas o desliza');
    for(const [j,card] of cards.entries()){
     const position=j===index?'center':j===wrap(index+1)?'right':j===wrap(index-1)?'left':'off';
@@ -1491,7 +1469,7 @@ html:has(.magazine-page){scroll-behavior:smooth}
   track.addEventListener('click',e=>{
    if(overview)return;
    if(suppressClick){suppressClick=false;e.preventDefault();e.stopPropagation();return;}
-   const card=e.target.closest('.magazine-card'),j=cards.indexOf(card);
+   const card=e.target.closest('.magazine-card,[data-edition-panel]'),j=cards.indexOf(card);
    if(j>=0&&j!==index){e.preventDefault();track.focus({preventScroll:true});update(j);}
   },true);
   update();
