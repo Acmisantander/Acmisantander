@@ -837,7 +837,7 @@ permalink: /magazine/
         </article>
         {% if portada_noticia %}<article data-edition-panel="news" class="edition-news">
           <div class="acmi-edition-copy"><span class="acmi-editorial-label">ACTUALIDAD DEL CAPÍTULO</span><h2>{{ portada_noticia.title | escape }}</h2>{% if portada_noticia.excerpt %}<p>{{ portada_noticia.excerpt | strip_html | truncate: 145 }}</p>{% endif %}<a href="{{ portada_noticia.url | relative_url }}">Leer noticia <span aria-hidden="true">↗</span></a></div>
-          <div class="acmi-edition-art">{% if portada_noticia.path contains 'eleccion-junta-acmi-santander' %}<img src="https://raw.githubusercontent.com/Acmisantander/Acmisantander/main/_posts/Junta%20directiva%20saliente.webp" alt="" loading="lazy" decoding="async">{% elsif portada_noticia.cover %}<img src="{{ portada_noticia.cover | relative_url }}" alt="" loading="lazy" decoding="async">{% else %}<strong aria-hidden="true">ACMI</strong>{% endif %}</div>
+          <div class="acmi-edition-art{% if portada_noticia.path contains 'eleccion-junta-acmi-santander' %} junta-retrato{% endif %}">{% if portada_noticia.path contains 'eleccion-junta-acmi-santander' %}<img src="https://raw.githubusercontent.com/Acmisantander/Acmisantander/main/_posts/Junta%20directiva%20saliente.webp" alt="" loading="lazy" decoding="async">{% elsif portada_noticia.cover %}<img src="{{ portada_noticia.cover | relative_url }}" alt="" loading="lazy" decoding="async">{% else %}<strong aria-hidden="true">ACMI</strong>{% endif %}</div>
         </article>{% endif %}
         {% if portada_opinion %}<article data-edition-panel="opinion" class="edition-opinion">
           <div class="acmi-edition-copy"><span class="acmi-editorial-label">COLUMNA DE OPINIÓN</span><h2>{{ portada_opinion.title | escape }}</h2>{% if portada_opinion.excerpt %}<p>{{ portada_opinion.excerpt | strip_html | truncate: 145 }}</p>{% endif %}<a href="{{ portada_opinion.url | relative_url }}">Leer columna <span aria-hidden="true">↗</span></a></div>
@@ -1318,6 +1318,9 @@ addEventListener('hashchange',highlight);highlight();
 .edition-academic .acmi-edition-copy>a{background:#fff;color:#123c70}
 .acmi-edition-stage .acmi-edition-art{order:-1;min-height:0;height:clamp(86px,10vw,133px);border-left:0}
 .acmi-edition-stage .acmi-edition-art img{object-position:center 38%}
+.acmi-edition-stage .junta-retrato{height:auto;aspect-ratio:5/2}
+.acmi-edition-stage .junta-retrato img{object-position:center 15%}
+
 .acmi-edition-switch{justify-content:center;flex-wrap:wrap;overflow:visible;margin:25px 0 0}
 .acmi-edition-switch [data-step]{border-radius:100%;width:44px;padding:0;font-size:25px}
 @media(min-width:820px){
